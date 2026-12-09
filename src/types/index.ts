@@ -25,7 +25,7 @@ export type WallpaperChangeFrequency =
   | 'daily'
   | 'screen_wake';
 
-export type WallpaperDestination = 'lock' | 'desktop' | 'both';
+export type WallpaperDestination = 'lock' | 'home' | 'both';
 
 export type WallpaperCategory =
   | 'Nature'
@@ -63,13 +63,12 @@ export interface Ayah {
 export interface WallpaperItem {
   id: string;
   imagePath: string;
-  publicUrl: string;
   wallpaperName: string;
   wallpaperCategory: WallpaperCategory;
   isFavorite: boolean;
   isImported: boolean;
   isDownloaded: boolean;
-  filename: string;
+  bundledKey?: string;
   createdAt: string;
 }
 
@@ -117,7 +116,7 @@ export interface DatabaseValidationReport {
 }
 
 export interface AppSettings {
-  autoUpdateEnabled: boolean;
+  lockScreenEnabled: boolean;
   verseChangeFrequency: VerseChangeFrequency;
   wallpaperChangeFrequency: WallpaperChangeFrequency;
   wallpaperDestination: WallpaperDestination;
@@ -130,13 +129,12 @@ export interface AppSettings {
   recentAvoidCount: number;
 }
 
-export interface SystemCapabilities {
-  platform: string;
-  nodeVersion: string;
-  sqliteEngine: string;
-  powershellAvailable: boolean;
-  supportsDesktopWallpaper: boolean;
-  supportsLockScreenWallpaper: boolean;
-  supportsSessionSwitchWatcher: boolean;
+export interface NativeCapabilities {
+  platform: 'android' | 'ios' | 'web';
+  nativeModuleAvailable: boolean;
+  supportsLockScreenDestination: boolean;
+  supportsScreenWakeReceiver: boolean;
+  androidSdkInt: number;
+  manufacturer: string;
   limitationNote: string | null;
 }

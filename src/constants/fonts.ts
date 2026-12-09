@@ -1,42 +1,59 @@
-import path from 'node:path';
-import type { EnglishFontId, PresetLayoutId, WallpaperStyleConfig } from '../types/index.ts';
+import { EnglishFontId, PresetLayoutId, WallpaperStyleConfig } from '../types';
+
+export const BUNDLED_FONT_ASSETS = {
+  PlayfairDisplay_400Regular: require('../assets/fonts/PlayfairDisplay_400Regular.ttf'),
+  PlayfairDisplay_700Bold: require('../assets/fonts/PlayfairDisplay_700Bold.ttf'),
+  Lora_400Regular: require('../assets/fonts/Lora_400Regular.ttf'),
+  Lora_700Bold: require('../assets/fonts/Lora_700Bold.ttf'),
+  Inter_400Regular: require('../assets/fonts/Inter_400Regular.ttf'),
+  Inter_500Medium: require('../assets/fonts/Inter_500Medium.ttf'),
+  Inter_600SemiBold: require('../assets/fonts/Inter_600SemiBold.ttf'),
+  Inter_700Bold: require('../assets/fonts/Inter_700Bold.ttf'),
+} as const;
 
 export const ENGLISH_FONT_OPTIONS: Array<{
   id: EnglishFontId;
   label: string;
   subtitle: string;
-  cssFamily: string;
-  fontFile: string;
+  fontFamily: string;
+  boldFontFamily: string;
+  androidAssetFile: string;
 }> = [
   {
     id: 'playfair',
     label: 'Playfair Display',
     subtitle: 'Editorial high-contrast serif',
-    cssFamily: 'Playfair Display',
-    fontFile: 'PlayfairDisplay_400Regular.ttf',
+    fontFamily: 'PlayfairDisplay_400Regular',
+    boldFontFamily: 'PlayfairDisplay_700Bold',
+    androidAssetFile: 'fonts/PlayfairDisplay_400Regular.ttf',
   },
   {
     id: 'lora',
     label: 'Lora',
     subtitle: 'Warm contemplative book serif',
-    cssFamily: 'Lora',
-    fontFile: 'Lora_400Regular.ttf',
+    fontFamily: 'Lora_400Regular',
+    boldFontFamily: 'Lora_700Bold',
+    androidAssetFile: 'fonts/Lora_400Regular.ttf',
   },
   {
     id: 'inter',
     label: 'Inter',
     subtitle: 'Clean minimalist sans-serif',
-    cssFamily: 'Inter',
-    fontFile: 'Inter_400Regular.ttf',
+    fontFamily: 'Inter_400Regular',
+    boldFontFamily: 'Inter_600SemiBold',
+    androidAssetFile: 'fonts/Inter_400Regular.ttf',
   },
 ];
 
-export function resolveFontFilePath(fontsDir: string, fontFile: string): string {
-  return path.join(fontsDir, fontFile);
+export function getEnglishFontFamily(id: EnglishFontId): string {
+  return ENGLISH_FONT_OPTIONS.find((f) => f.id === id)?.fontFamily ?? 'Lora_400Regular';
 }
 
-export function getEnglishFontSpec(id: EnglishFontId) {
-  return ENGLISH_FONT_OPTIONS.find((f) => f.id === id) ?? ENGLISH_FONT_OPTIONS[1];
+export function getAndroidEnglishFontAsset(id: EnglishFontId): string {
+  return (
+    ENGLISH_FONT_OPTIONS.find((f) => f.id === id)?.androidAssetFile ??
+    'fonts/Lora_400Regular.ttf'
+  );
 }
 
 export const DEFAULT_WALLPAPER_STYLE: WallpaperStyleConfig = {
@@ -161,4 +178,14 @@ export const WALLPAPER_PRESETS: Array<{
       shadowEnabled: true,
     },
   },
+];
+
+export const TEXT_COLOR_SWATCHES = [
+  { label: 'Pure White', value: '#FFFFFF' },
+  { label: 'Warm Cream', value: '#F6F1E6' },
+  { label: 'Burnished Gold', value: '#E8C97F' },
+  { label: 'Soft Emerald', value: '#A7E3C6' },
+  { label: 'Sand Beige', value: '#E4D4B4' },
+  { label: 'Deep Charcoal', value: '#16201C' },
+  { label: 'Forest Ink', value: '#0A3526' },
 ];

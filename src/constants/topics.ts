@@ -1,4 +1,4 @@
-import type { TopicCategory } from '../types/index.ts';
+import { TopicCategory } from '../types';
 
 /**
  * Curated thematic verse groupings for Quranic Moments.

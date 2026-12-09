@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "Quranic Moments",
+    "slug": "quranic-moments",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#093B2A"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.quranicmoments.app"
+    },
+    "android": {
+      "package": "com.quranicmoments.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#093B2A",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-sqlite",
+      "expo-asset",
+      "expo-font",
+      "expo-notifications",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Quranic Moments to select images from your gallery to use as wallpapers."
+        }
+      ],
+      "./plugins/withQuranWallpaper",
+      "expo-sharing"
+    ]
+  }
+}

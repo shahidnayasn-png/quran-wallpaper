@@ -1,4 +1,4 @@
-import type { ThemeMode } from '../types/index.ts';
+import { ThemeMode } from '../types';
 
 export interface AppThemeColors {
   mode: 'light' | 'dark';
